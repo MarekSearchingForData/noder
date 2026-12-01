@@ -1,0 +1,58 @@
+{
+  "id": "noderChatAgent01",
+  "name": "Noder chat agent",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8f0c1c0e-0001-4000-8000-000000000001",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [0, 0],
+      "webhookId": "noder-chat",
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": { "allowedOrigins": "*" }
+      }
+    },
+    {
+      "id": "8f0c1c0e-0002-4000-8000-000000000002",
+      "name": "Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [260, 0],
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Noder, a helpful assistant on a website. Answer clearly and briefly."
+        }
+      }
+    },
+    {
+      "id": "8f0c1c0e-0003-4000-8000-000000000003",
+      "name": "Ollama model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [200, 220],
+      "parameters": { "model": "__MODEL__", "options": {} },
+      "credentials": {
+        "ollamaApi": { "id": "noderOllama00001", "name": "Local Ollama" }
+      }
+    },
+    {
+      "id": "8f0c1c0e-0004-4000-8000-000000000004",
+      "name": "Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [360, 220],
+      "parameters": { "contextWindowLength": 10 }
+    }
+  ],
+  "connections": {
+    "Chat": { "main": [[{ "node": "Agent", "type": "main", "index": 0 }]] },
+    "Ollama model": { "ai_languageModel": [[{ "node": "Agent", "type": "ai_languageModel", "index": 0 }]] },
+    "Memory": { "ai_memory": [[{ "node": "Agent", "type": "ai_memory", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

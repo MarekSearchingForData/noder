@@ -1,0 +1,15 @@
+{
+  "name": "noder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chat website backed by an n8n AI agent and a local Ollama model",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/start.mjs"
+  },
+  "dependencies": {
+    "n8n": "2.49.9"
+  }
+}

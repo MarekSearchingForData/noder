@@ -1,0 +1,6 @@
+{
+  "model": "hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF:Q4_K_M",
+  "ollamaUrl": "http://127.0.0.1:11434",
+  "n8nPort": 5678,
+  "sitePort": 8080
+}
